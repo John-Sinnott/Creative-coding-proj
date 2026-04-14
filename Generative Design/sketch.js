@@ -25,7 +25,7 @@
  * s : save png
  */
 
-
+// Exercise 6: Full System
 // Global Variables
 let maxCount = 5000; // stops infinite growth
 let circles = [];
@@ -39,7 +39,7 @@ class Circle {
     this.r = r;
 
     //stores original positions.
-    this.originalX =x;
+    this.originalX = x;
     this.originalY = y;
   }
 
@@ -47,7 +47,7 @@ class Circle {
     if (isFirst) {
       noFill();
     } else {
-      fill(50,0,0);
+      fill(50, 0, 0);
     }
     // this.r*2 because were storing radius, and we need to diameter, which is radius * 2
     ellipse(this.x, this.y, this.r * 2);
@@ -76,17 +76,17 @@ function draw() {
 
   // create a random set of parameters
   // Ensures random circle sizes and direction of growth
-  const newR = random(1, 7);
-  const newX = random(newR, width - newR);
-  const newY = random(newR, height - newR);
+  let newR = random(1, 7);
+  let newX = random(newR, width - newR);
+  let newY = random(newR, height - newR);
 
   let closestDist = Infinity;
   let closestCircle = null;
 
   // finds out what the closest existing circle is.
   for (let c of circles) {
-    // const d formula to calculate distance between new circle and closest circle.
-    const d = dist(newX, newY, c.x, c.y);
+    // let d formula to calculate distance between new circle and closest circle.
+    let d = dist(newX, newY, c.x, c.y);
     // d < closestDist to find and attach to nearest circle
     if (d < closestDist) {
       closestDist = d;
@@ -95,16 +95,20 @@ function draw() {
   }
 
   // calculates angle toward closest circle
-  const angle = atan2(newY - closestCircle.y, newX - closestCircle.x);
+  // without atan2, we'd only know the distance not the direction
+  let angle = atan2(newY - closestCircle.y, newX - closestCircle.x);
 
   // Makes new circle touch previous circle.
-  const newCircle = new Circle(
-
-    closestCircle.x + cos(angle) * (closestCircle.r + newR),
-    closestCircle.y + sin(angle) * (closestCircle.r + newR),
+  let newCircle = new Circle(
+    // Converting Angle to Position
+    closestCircle.x + cos(angle) * (closestCircle.r + newR), //cos(angle) -> Horizontal direction
+    closestCircle.y + sin(angle) * (closestCircle.r + newR), //sin(angle) -> Vertical direction
+    // Multiplys by distance, r1 + r2 = distance between centers.
+    // So the Horizontal angle is multiplyed by the distance between centers.
+    // Starts at the closest circle, moves in the correct directio, and stops exactly where the edges touch
     newR,
     newX,
-    newY
+    newY,
   );
 
   circles.push(newCircle);
@@ -134,4 +138,3 @@ function keyReleased() {
     drawGhosts = !drawGhosts;
   }
 }
-
