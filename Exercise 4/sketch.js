@@ -18,7 +18,7 @@ let circles = [];
 function setup() {
   createCanvas(800, 800);
   //Framerate set to 2 frames a second so we can see whats going on.
-  frameRate(2);
+  frameRate(1);
   // Start with a circle in the middle
   circles.push(new Circle(width / 2, height / 2, 50));
 }

@@ -105,7 +105,7 @@ function draw() {
     closestCircle.y + sin(angle) * (closestCircle.r + newR), //sin(angle) -> Vertical direction
     // Multiplys by distance, r1 + r2 = distance between centers.
     // So the Horizontal angle is multiplyed by the distance between centers.
-    // Starts at the closest circle, moves in the correct directio, and stops exactly where the edges touch
+    // Starts at the closest circle, moves in the correct direction, and stops exactly where the edges touch
     newR,
     newX,
     newY,
